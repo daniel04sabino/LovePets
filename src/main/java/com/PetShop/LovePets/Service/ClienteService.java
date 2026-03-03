@@ -32,7 +32,7 @@ public String adicionarCliente(Cliente cliente) {
 			throw new CpfJaExisteException("Já existe dados desse cliente com esse Cpf: " +cliente.getCpf());
 		}
 		if(repository.existsByTelefone(cliente.getTelefone())) {
-			throw new TelefoneJaExisteException("Já existe esse telefone no sistema, entre em contato com "+ cliente.getId()); 
+			throw new TelefoneJaExisteException("Já existe esse telefone no sistema"); 
 		}
 		repository.save(cliente);
 		return "Usuário cadastrado com sucesso!";

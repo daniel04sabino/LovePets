@@ -9,7 +9,7 @@ import com.PetShop.LovePets.Model.Cliente;
 public interface ClienteRepository extends JpaRepository<Cliente, Long>  {
 
 	boolean existsByEmail(String email);
-	boolean existsByCpf(int cpf);
+	boolean existsByCpf(String cpf);
 	boolean existsByTelefone(String telefone);
 	
 }

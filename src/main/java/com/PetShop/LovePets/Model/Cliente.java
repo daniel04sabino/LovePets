@@ -20,7 +20,7 @@ public class Cliente {
 	@Column(name="Email_Cliente",nullable =false)
 	private String email;
 	@Column(name="CPF_do_cliente", nullable=false)
-	private int cpf;
+	private String cpf;
 	@Column(name="Número_de_telefone", nullable=false)
 	private String telefone;
 	@OneToMany(mappedBy = "cliente")
@@ -29,7 +29,7 @@ public class Cliente {
 
 	public Cliente() {}
 	
-	public Cliente(Long id,String nome,String email,int cpf,String telefone) {
+	public Cliente(Long id,String nome,String email,String cpf,String telefone) {
 		super();
 		this.id=id;
 		this.nome=nome;
@@ -62,11 +62,11 @@ public class Cliente {
 		this.email = email;
 	}
 
-	public int getCpf() {
+	public String getCpf() {
 		return cpf;
 	}
 
-	public void setCpf(int cpf) {
+	public void setCpf(String cpf) {
 		this.cpf = cpf;
 	}
 
@@ -76,6 +76,14 @@ public class Cliente {
 
 	public void setTelefone(String telefone) {
 		this.telefone = telefone;
+	}
+
+	public List<Animal> getAnimais() {
+		return animais;
+	}
+
+	public void setAnimais(List<Animal> animais) {
+		this.animais = animais;
 	}
 	
 }

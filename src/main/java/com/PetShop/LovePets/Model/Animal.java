@@ -2,6 +2,7 @@ package com.PetShop.LovePets.Model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -17,15 +18,15 @@ public class Animal {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Long id;
-	@JoinColumn(name="Nome_do_animal",nullable= false)
+	@Column(name="Nome_do_animal",nullable= false)
 	private String nome;
-	@JoinColumn(name="Idade_do_animal",nullable= false)
-	private Integer idade;
-	@JoinColumn(name="Raça_do_animal",nullable= false)
+	@Column(name="Idade_do_animal",nullable= false)
+	private String idade;
+	@Column(name="Raça_do_animal",nullable= false)
 	private String raca;
-	@JoinColumn(name="Cor_do_animal",nullable= false)
+	@Column(name="Cor_do_animal",nullable= false)
     private String cor;
-	@JoinColumn(name="Sexo_do_animal",nullable= false)
+	@Column(name="Sexo_do_animal",nullable= false)
     @Enumerated(EnumType.STRING)
     private Sexo sexo;
 	@ManyToOne
@@ -35,7 +36,7 @@ public class Animal {
 	
 	public Animal() {}
 	
-	public Animal(Long id,String nome,Integer idade,String raca,String cor,Sexo sexo) {
+	public Animal(Long id,String nome,String idade,String raca,String cor,Sexo sexo) {
 		super();
 		this.id=id;
 		this.nome=nome;
@@ -61,11 +62,11 @@ public class Animal {
 		this.nome = nome;
 	}
 
-	public Integer getIdade() {
+	public String getIdade() {
 		return idade;
 	}
 
-	public void setIdade(Integer idade) {
+	public void setIdade(String idade) {
 		this.idade = idade;
 	}
 
@@ -91,6 +92,14 @@ public class Animal {
 
 	public void setSexo(Sexo sexo) {
 		this.sexo = sexo;
+	}
+
+	public Cliente getCliente() {
+		return cliente;
+	}
+
+	public void setCliente(Cliente cliente) {
+		this.cliente = cliente;
 	}
 	
 }

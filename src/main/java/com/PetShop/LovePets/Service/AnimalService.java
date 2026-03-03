@@ -14,6 +14,7 @@ import com.PetShop.LovePets.Repository.AnimalRepository;
 public class AnimalService {
 	@Autowired
 	private AnimalRepository repository;
+
 	
 	public List<Animal> listarAnimal(){
 		return repository.findAll();
@@ -40,9 +41,13 @@ public class AnimalService {
 		if(animal.getSexo() !=null) {
 			response.setSexo(animal.getSexo());
 		}
+		if(animal.getCliente() !=null) {
+			response.setCliente(animal.getCliente());
+		}
 		repository.save(response);
 		return "Os dados do animal foram editados com sucesso!";
 	}
+	
 	public String deletarAnimal(long id) {
 		Animal response = buscarPorId(id);
 		repository.delete(response);
