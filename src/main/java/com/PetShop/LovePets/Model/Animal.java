@@ -2,6 +2,7 @@ package com.PetShop.LovePets.Model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -17,21 +18,28 @@ import jakarta.persistence.ManyToOne;
 public class Animal {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	@Schema(name = "Id do animal",description = "Indetificador único do animal",example = "Não digite o id")
 	private Long id;
 	@Column(name="Nome_do_animal",nullable= false)
+	@Schema(description = "nome do animal", example = "Rex")
 	private String nome;
 	@Column(name="Idade_do_animal",nullable= false)
+	@Schema(name="Idade do animal",example = "1 ano, 2 anos")
 	private String idade;
 	@Column(name="Raça_do_animal",nullable= false)
+	@Schema(name="Raça do animal",example = "Chihuahua,Pitbull e Pasto alemão")
 	private String raca;
 	@Column(name="Cor_do_animal",nullable= false)
+	@Schema(name="Cor do animal",example = "Branco,preto,marrom ... ")
     private String cor;
 	@Column(name="Sexo_do_animal",nullable= false)
+	@Schema(name="sexo do animal", example = "MACHO ou FEMEA")
     @Enumerated(EnumType.STRING)
     private Sexo sexo;
 	@ManyToOne
 	@JoinColumn(name="cliente_id")
 	@JsonBackReference
+	@Schema(name="Id do cliente",description="Vinculação do cachorro com o cliente(Dono)",example = "id,1(do cliente)")
 	private Cliente cliente;
 	
 	public Animal() {}

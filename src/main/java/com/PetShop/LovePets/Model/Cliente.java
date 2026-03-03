@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,16 +15,22 @@ import jakarta.persistence.OneToMany;
 public class Cliente {
 	@Id 
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Schema(name = "Id do cliente",description = "Indetificador único do cliente",example = "Id do cliente,não precisa digitar")
 	private Long id;
 	@Column(name="Nome_Cliente",nullable =false)
+	@Schema(name="Nome do cliente",example = "João")
 	private String nome;
 	@Column(name="Email_Cliente",nullable =false)
+	@Schema(name="Email do cliente",example = "joão12@gmail.com")
 	private String email;
 	@Column(name="CPF_do_cliente", nullable=false)
+	@Schema(name="Cpf do cliente",description = "Podendo utilizar -  e .",example ="111-222-333.44")
 	private String cpf;
 	@Column(name="Número_de_telefone", nullable=false)
+	@Schema(name="Número de telefone",description = "Número de telefone do cliente *COM O DDD*",example ="(DDD) 99999-9999")
 	private String telefone;
 	@OneToMany(mappedBy = "cliente")
+	@Schema(name="Animais do cliente",description = "Vinculação com o animal",example = "animais do cliente,não precisa digitar")
 	@JsonManagedReference
     private List<Animal> animais;
 
