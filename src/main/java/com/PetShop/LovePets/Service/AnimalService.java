@@ -32,6 +32,9 @@ public class AnimalService {
 		if(animal.getNome() != null) {
 			response.setNome(animal.getNome());
 		}
+		if(animal.getPet()!=null) {
+			response.setPet(animal.getPet());
+		}
 		if(animal.getCor() !=null) {
 			response.setCor(animal.getCor());
 		}

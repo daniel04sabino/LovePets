@@ -42,12 +42,15 @@ public String editarCliente(Long id, Cliente cliente) {
 	if(cliente.getEmail()  != null) {
 		if(!cliente.getEmail().equals(response.getEmail()) && repository.existsByEmail(cliente.getEmail())) {
 		throw new EmailJaExisteException("Já existe outro usuário com o email:" + cliente.getEmail());
+		
 	}
+		response.setEmail(cliente.getEmail());
 	}
 	if(cliente.getTelefone() != null ) {
 		if(!cliente.getTelefone().equals(response.getTelefone()) && repository.existsByTelefone(cliente.getTelefone())) {
 		throw new CpfJaExisteException("Já existe esse telefone no sistema, entre em contato com "+ cliente.getId());
 	}
+		response.setTelefone(cliente.getTelefone());
 	}
 	if(cliente.getNome()!=null) {
 		response.setNome(cliente.getNome());

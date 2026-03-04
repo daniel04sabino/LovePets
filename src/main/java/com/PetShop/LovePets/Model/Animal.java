@@ -26,6 +26,9 @@ public class Animal {
 	@Column(name="Idade_do_animal",nullable= false)
 	@Schema(name="Idade do animal",example = "1 ano, 2 anos")
 	private String idade;
+	@Column(name="Qual_animal",nullable=false)
+	@Schema(name="Animal",example = "Cachorro,Gato e Coelho")
+	private String pet;
 	@Column(name="Raça_do_animal",nullable= false)
 	@Schema(name="Raça do animal",example = "Chihuahua,Pitbull e Pasto alemão")
 	private String raca;
@@ -44,11 +47,12 @@ public class Animal {
 	
 	public Animal() {}
 	
-	public Animal(Long id,String nome,String idade,String raca,String cor,Sexo sexo) {
+	public Animal(Long id,String nome,String idade,String pet,String raca,String cor,Sexo sexo) {
 		super();
 		this.id=id;
 		this.nome=nome;
 		this.idade=idade;
+		this.pet=pet;
 		this.raca=raca;
 		this.cor=cor;
 		this.sexo=sexo;
@@ -76,6 +80,14 @@ public class Animal {
 
 	public void setIdade(String idade) {
 		this.idade = idade;
+	}
+
+	public String getPet() {
+		return pet;
+	}
+
+	public void setPet(String pet) {
+		this.pet = pet;
 	}
 
 	public String getRaca() {

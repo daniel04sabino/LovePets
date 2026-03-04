@@ -26,7 +26,9 @@ public class ProdutoService {
 	public String adicionarProduto(Produto produto) {
 		if(repository.existsByNome(produto.getNome())) {
 			throw new ProdutoCadastradoException("Já existe um produto com esse nome "+ produto.getNome());
+			
 		}
+		
 		if(repository.existsByCodBarras(produto.getCodBarras())) {
 			throw new CodBarrasJaExisteException("Já exite um produto com esse código de barras");
 		}
@@ -45,7 +47,7 @@ public class ProdutoService {
 			if(!produto.getCodBarras().equals(response.getCodBarras()) && repository.existsByCodBarras(produto.getCodBarras())) {
 				throw new CodBarrasJaExisteException("Já existe um produto com o Código de barras");
 			}
-		
+			response.setCodBarras(produto.getCodBarras());
 		}
 		if(produto.getQntEstoque()!=null) {
 			response.setQntEstoque(produto.getQntEstoque());
