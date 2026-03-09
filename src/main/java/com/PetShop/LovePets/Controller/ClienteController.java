@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,6 +21,7 @@ import com.PetShop.LovePets.Service.ClienteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 @Tag(name="Cliente(dono)", description ="Controle dos clientes(CRUD)")
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping(value="/cliente")
 public class ClienteController {
@@ -48,9 +50,9 @@ public class ClienteController {
 		return ResponseEntity.ok().body(response);
 	}
 	@Operation(summary="Excluir cliente",description = "apagar dados do clientes")
-	@DeleteMapping
+	@DeleteMapping(value="/{id}")
 	public ResponseEntity<String> excluirCLiente(@PathVariable Long id){
 		String response = service.excluirCliente(id);
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(response);
+		return ResponseEntity.status(HttpStatus.OK).body(response);
 	}
 }

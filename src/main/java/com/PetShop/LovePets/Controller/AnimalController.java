@@ -48,9 +48,9 @@ public class AnimalController {
 		return ResponseEntity.ok().body(response);
 	}
 	@Operation(summary = "apagar os dados do animal",description = "apagar dados de um animal.")
-	@DeleteMapping
+	@DeleteMapping(value="/{id}")
 	public ResponseEntity<String> deletarAnimal(@PathVariable Long id){
 		String response = service.deletarAnimal(id);
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(response);
+		return ResponseEntity.status(HttpStatus.OK).body(response);
 	}
 }

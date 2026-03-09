@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Clientes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            background: white;
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #2d89ef;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f1f7ff;
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 25px;
+            background-color: #2d89ef;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2561c1;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Lista de Clientes</h1>
+    <button onclick="buscarClientes()">Buscar Clientes</button>
+
+    <table id="tabelaClientes" style="display:none;">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Dados serão inseridos aqui -->
+        </tbody>
+    </table>
+
+<script>
+async function buscarClientes() {
+    const response = await fetch("http://localhost:8081/cliente");
+    const clientes = await response.json();
+
+    const tabela = document.getElementById("tabelaClientes");
+    const tbody = tabela.querySelector("tbody");
+    tbody.innerHTML = ""; // limpa tabela antes
+
+    clientes.forEach(cliente => {
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td>${cliente.nome}</td>
+            <td>${cliente.email}</td>
+            <td>${cliente.cpf}</td>
+            <td>${cliente.telefone}</td>
+        `;
+
+        tbody.appendChild(tr);
+    });
+
+    tabela.style.display = "table"; // mostra tabela depois de preencher
+}
+</script>
+
+</body>
+</html>

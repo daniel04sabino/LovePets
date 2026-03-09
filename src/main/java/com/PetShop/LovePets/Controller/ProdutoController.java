@@ -47,9 +47,9 @@ public class ProdutoController {
 		return ResponseEntity.ok().body(response);
 	}
 	@Operation(summary="deleter produto",description = " apagar todos os dados de um produto")
-	@DeleteMapping
+	@DeleteMapping(value="/{id}")
 	public ResponseEntity<String> deletarProduto(@PathVariable Long id){
 		String response = service.deletarProduto(id);
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(response);
+		return ResponseEntity.status(HttpStatus.OK).body(response);
 	}
 }

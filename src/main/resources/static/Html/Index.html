@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Pets</title>
+    <link rel="stylesheet" href="/src/main/resources/static/Css/Style.css">
+    <link rel="icon" href="../Img/v987-11a.jpg" type="image/jpg">
+    <style>
+        .aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 200;
+}
+    .aside a {
+            position: absolute;
+            left: -90px;
+            transition: 0.2s;
+            padding: 15px;
+            width: 100px;
+            text-decoration: none;
+            font-size: 20px;
+            color: #fff;
+            border-radius:  0 15px 15px 0;
+        }
+        .aside a:hover{
+            left: 0;
+        }
+        #index{
+            top: 20px;
+            background-color: brown;
+        }
+        #cliente{
+            top: 80px;
+            background-color: brown;
+        }
+
+    </style>
+</head>
+<body>
+  
+ <aside class="aside">
+      <a href="index.html" id="index">Home</a>
+  <a href="cliente.html" id="cliente">Clientes</a>
+ </aside>
+
+</body>
+</html>

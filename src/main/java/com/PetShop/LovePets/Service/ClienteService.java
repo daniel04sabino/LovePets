@@ -58,7 +58,7 @@ public String editarCliente(Long id, Cliente cliente) {
 	repository.save(response);
 	return"Os dados foram alterados com sucesso!";
 	}
-public String excluirCliente(long id) {
+public String excluirCliente(Long id) {
 	Cliente response = buscarPorId(id);
 	repository.delete(response);
 	return "Os dados do cliente foram excluido com sucesso!";
